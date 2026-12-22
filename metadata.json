@@ -1,0 +1,6 @@
+{
+  "name": "亞丁交易所 — 天堂虛寶場外交易系統",
+  "description": "以經典線上遊戲《天堂》為主題的深色奇幻金屬質感虛寶場外交易系統，支援雙幣別模擬儲值、即時購買與完整後台管理。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

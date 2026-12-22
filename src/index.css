@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", "Noto Serif TC", Georgia, serif;
+  --font-sans: "Manrope", "Noto Sans TC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-obsidian: #0b0d10;
+  --color-iron: #111419;
+  --color-slate-forge: #171b22;
+  --color-gunmetal: #1f252e;
+  --color-steel-line: #2a313d;
+  --color-brass: #c89b54;
+  --color-brass-bright: #e0b872;
+  --color-brass-muted: #8c6e3b;
+  --color-sapphire: #5b9cf6;
+  --color-sapphire-deep: #2563eb;
+  --color-ivory: #e6e3db;
+  --color-ash: #9aa2b1;
+  --color-iron-muted: #6c7585;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #0b0d10;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: #0b0d10;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(200, 155, 84, 0.06), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 100% 100%, rgba(59, 130, 246, 0.035), transparent 65%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c89b54;
+    outline-offset: 2px;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom dark forged scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d1015;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #28303d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d4758;
+}
+
+/* Subtle metallic sheen utility */
+.forge-surface {
+  background: linear-gradient(180deg, rgba(28, 33, 41, 0.92) 0%, rgba(19, 23, 29, 0.96) 100%);
+}
+
+.forge-border {
+  border-color: rgba(200, 155, 84, 0.16);
+}
+
+.forge-border-subtle {
+  border-color: rgba(255, 255, 255, 0.075);
+}
+
+.forge-brass-btn {
+  background: linear-gradient(180deg, #d7ab61 0%, #b5863d 100%);
+  color: #12100c;
+  box-shadow: inset 0 1px 0 rgba(255, 243, 214, 0.45);
+}
+
+.forge-brass-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #e2ba74 0%, #c39347 100%);
+}
+
+.forge-brass-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
